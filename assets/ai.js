@@ -14,7 +14,9 @@
       title: 'JonTech AI',
       subOnline: 'Answers about our services & projects',
       subOffline: 'Instant answers · WhatsApp for anything else',
-      hello: "Hi! I'm the JonTech assistant. Ask me about our services, past projects, or what could be automated in your business.",
+      hi: 'Hi there 👋',
+      hello: "I'm the JonTech assistant. Ask me about our services, past projects, or what could be automated in your business.",
+      teaser: 'Got a question? I reply instantly ⚡',
       placeholder: 'Type your question…',
       send: 'Send',
       close: 'Close',
@@ -48,7 +50,9 @@
       title: 'JonTech AI',
       subOnline: 'Jawapan tentang perkhidmatan & projek kami',
       subOffline: 'Jawapan segera · WhatsApp untuk lain-lain',
-      hello: 'Hai! Saya pembantu JonTech. Tanya saya tentang perkhidmatan kami, projek lepas, atau apa yang boleh diautomasikan dalam perniagaan anda.',
+      hi: 'Hai! 👋',
+      teaser: 'Ada soalan? Saya jawab serta-merta ⚡',
+      hello: 'Saya pembantu JonTech. Tanya saya tentang perkhidmatan kami, projek lepas, atau apa yang boleh diautomasikan dalam perniagaan anda.',
       placeholder: 'Taip soalan anda…',
       send: 'Hantar',
       close: 'Tutup',
@@ -82,7 +86,9 @@
       title: 'JonTech AI',
       subOnline: '解答我们的服务与项目',
       subOffline: '即时解答 · 其他问题请 WhatsApp',
-      hello: '您好！我是 JonTech 助手。可以问我关于我们的服务、过往项目，或者您的业务中有哪些环节可以自动化。',
+      hi: '您好 👋',
+      teaser: '有问题吗？我马上回答 ⚡',
+      hello: '我是 JonTech 助手。可以问我关于我们的服务、过往项目，或者您的业务中有哪些环节可以自动化。',
       placeholder: '输入您的问题…',
       send: '发送',
       close: '关闭',
@@ -599,9 +605,9 @@
       id: 'projects', next: ['demo', 'pos', 'kiosk'],
       keys: ['project', 'portfolio', 'case study', 'case studies', 'example', 'past work', 'previous work', 'what have you built', 'what have you done', 'client', 'customer', 'reference', 'projek', 'portfolio', 'contoh', 'pelanggan', '项目', '作品', '案例', '客户'],
       q: ['What projects have you done?', 'Projek apa yang pernah dibuat?', '你们做过哪些项目？'],
-      en: 'Recent work: a property-agency ERP, ticketing and wristband kiosks for an attraction, an agency commission system, a scalp-spa self-service kiosk, a memory-method learning platform, a phone-shop POS with Shopee/Lazada/TikTok sync, a residents community platform, a Playwright test suite, a trading research desk and an invoicing system. Client names stay confidential, but ask me about any of them!',
-      ms: 'Kerja terkini: sistem ERP agensi hartanah, kiosk tiket dan gelang tangan untuk tarikan pelancongan, sistem komisen agensi, kiosk layan diri spa kulit kepala, platform pembelajaran kaedah ingatan, POS kedai telefon dengan penyelarasan Shopee/Lazada/TikTok, platform komuniti penduduk, suite ujian Playwright, meja penyelidikan dagangan dan sistem invois. Nama pelanggan dirahsiakan, tetapi tanyalah saya tentang mana-mana satu!',
-      zh: '近期项目：房产中介 ERP 系统、景点售票与手环自助终端、中介佣金系统、头皮护理自助终端、记忆法学习平台、对接 Shopee/Lazada/TikTok 的手机店 POS、住户社区平台、Playwright 测试套件、交易研究工作台以及发票系统。客户名称保密，但想了解哪个项目都可以问我！',
+      en: 'Recent work: a done-for-you website package, a property-agency ERP, ticketing and wristband kiosks for an attraction, an agency commission system, a scalp-spa self-service kiosk, a memory-method learning platform, a phone-shop POS with Shopee/Lazada/TikTok sync, a residents community platform, a Playwright test suite, a trading research desk and an invoicing system. Client names stay confidential, but ask me about any of them!',
+      ms: 'Kerja terkini: pakej laman web siap dibuat, sistem ERP agensi hartanah, kiosk tiket dan gelang tangan untuk tarikan pelancongan, sistem komisen agensi, kiosk layan diri spa kulit kepala, platform pembelajaran kaedah ingatan, POS kedai telefon dengan penyelarasan Shopee/Lazada/TikTok, platform komuniti penduduk, suite ujian Playwright, meja penyelidikan dagangan dan sistem invois. Nama pelanggan dirahsiakan, tetapi tanyalah saya tentang mana-mana satu!',
+      zh: '近期项目：全包式网站套餐、房产中介 ERP 系统、景点售票与手环自助终端、中介佣金系统、头皮护理自助终端、记忆法学习平台、对接 Shopee/Lazada/TikTok 的手机店 POS、住户社区平台、Playwright 测试套件、交易研究工作台以及发票系统。客户名称保密，但想了解哪个项目都可以问我！',
     },
     {
       id: 'services', next: ['software', 'ai', 'automation'],
@@ -755,12 +761,30 @@
 
   /* ── CHAT WIDGET ── */
   const STORE = 'jontech-chat';
+  const TEASED = 'jontech-chat-teased';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(STORE) || '[]'); } catch (e) { history = []; }
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(history.slice(-20))); } catch (e) {} };
+  // An icon in front of each follow-up button (drawn by CSS, so it isn't part of the button's text)
+  const ICONS = {
+    projects: '📁', property: '🏢', education: '🎓', invoicing: '🧾', demo: '👀', industries: '🏭', kiosk: '🖥️',
+    services: '🛠️', software: '🧩', web: '🌐', mobile: '📱', pos: '🛒', booking: '📅', integration: '🔗', reporting: '📊', marketplace: '🛍️',
+    ai: '✨', aiCustom: '🤖', aiStaff: '🤝', aiWrong: '🛡️', docs: '📄', automation: '⚙️', uxcheck: '🔍', qa: '✅',
+    pricing: '💰', posPrice: '💰', aiPrice: '💰', mobilePrice: '💰', softwarePrice: '💰',
+    timeline: '⏱️', posTime: '⏱️', webTime: '⏱️',
+    consult: '☕', contact: '💬', reply: '⚡', process: '🗺️', location: '📍', languages: '🗣️', about: '👋', why: '🏆',
+    ownership: '🔑', saas: '⚖️', support: '🧰', takeover: '🔄', hosting: '☁️', stack: '💻',
+    einvoice: '🧾', offline: '📶', payments: '💳', hardware: '🖨️',
+  };
 
   const fab = h('button', { class: 'jt-fab', type: 'button', 'aria-haspopup': 'dialog', 'aria-controls': 'jtPanel' },
-    h('span', { class: 'ai-dot', 'aria-hidden': 'true', text: '✦' }), h('span', { class: 'jt-fab-label' }));
+    h('span', { class: 'ai-dot', 'aria-hidden': 'true', text: '✦' }), h('span', { class: 'jt-fab-label' }),
+    h('span', { class: 'jt-badge', 'aria-hidden': 'true', text: '1' }));
+  // A small "got a question?" bubble that pops up beside the button once per visit
+  const teaserText = h('button', { class: 'jt-teaser-text', type: 'button' });
+  const teaserX = h('button', { class: 'jt-teaser-x', type: 'button', text: '✕' });
+  const teaser = h('div', { class: 'jt-teaser', hidden: '' }, teaserText, teaserX);
   const panel = h('div', { class: 'jt-panel', id: 'jtPanel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'jtTitle' });
   const titleEl = h('div', { class: 'jt-head-title', id: 'jtTitle' });
   const subEl = h('div', { class: 'jt-head-sub' });
@@ -776,21 +800,46 @@
     h('div', { class: 'jt-head' }, h('div', { class: 'ai-dot', 'aria-hidden': 'true', text: '✦' }), h('div', { class: 'jt-head-text' }, titleEl, subEl), waBtn, closeBtn),
     body, form, foot,
   );
-  document.body.append(fab, panel);
+  document.body.append(fab, teaser, panel);
 
   let busy = false;
 
-  function bubble(role, text) {
-    const el = h('div', { class: `jt-msg ${role === 'user' ? 'user' : 'bot'}` });
+  function bubble(role, text, cls) {
+    const el = h('div', { class: `jt-msg ${role === 'user' ? 'user' : 'bot'}${cls ? ` ${cls}` : ''}` });
     richText(el, text);
     body.appendChild(el);
     body.scrollTop = body.scrollHeight;
     return el;
   }
 
+  // Write a reply out a few letters at a time, like it's being typed, then make its links clickable.
+  // The chat is marked busy meanwhile, so a screen reader reads the finished reply once.
+  function typeOut(el, text) {
+    if (still.matches) { richText(el, text); return Promise.resolve(); }
+    return new Promise((done) => {
+      const step = Math.max(2, Math.ceil(text.length / 55));
+      let i = 0;
+      el.classList.add('jt-streaming');
+      body.setAttribute('aria-busy', 'true');
+      (function tick() {
+        i = Math.min(text.length, i + step);
+        el.textContent = text.slice(0, i);
+        body.scrollTop = body.scrollHeight;
+        if (i < text.length) { setTimeout(tick, 18); return; }
+        el.textContent = '';
+        richText(el, text);
+        el.classList.remove('jt-streaming');
+        body.removeAttribute('aria-busy');
+        done();
+      })();
+    });
+  }
+
   function renderChat() {
     const s = t();
     fab.querySelector('.jt-fab-label').textContent = s.fab;
+    teaserText.textContent = s.teaser;
+    teaserX.setAttribute('aria-label', s.close);
     titleEl.textContent = s.title;
     subEl.textContent = AI_ENDPOINT ? s.subOnline : s.subOffline;
     waBtn.setAttribute('aria-label', s.wa);
@@ -801,7 +850,8 @@
     sendBtn.setAttribute('aria-label', s.send);
     foot.textContent = s.foot;
     body.textContent = '';
-    bubble('bot', s.hello);
+    bubble('bot', s.hi, 'jt-hello');
+    bubble('bot', s.hello, 'jt-hello');
     history.forEach((m) => bubble(m.role, m.content));
     if (!history.length) suggest(START, lang());
   }
@@ -813,6 +863,7 @@
     ids.forEach((id) => {
       const q = byId[id].q[LANGS.indexOf(l)];
       const b = h('button', { type: 'button', text: q });
+      if (ICONS[id]) b.dataset.icon = ICONS[id];
       b.addEventListener('click', () => ask(q, id, l));
       chips.appendChild(b);
     });
@@ -820,7 +871,29 @@
     body.scrollTop = body.scrollHeight;
   }
 
+  let teaseTimer;
+  function hideTeaser() {
+    clearTimeout(teaseTimer);
+    teaser.classList.remove('show');
+    fab.classList.remove('has-badge');
+    setTimeout(() => { if (!teaser.classList.contains('show')) teaser.hidden = true; }, 300);
+  }
+  function showTeaser() {
+    if (panel.classList.contains('open') || history.length) return;
+    try { sessionStorage.setItem(TEASED, '1'); } catch (e) {}
+    teaser.hidden = false;
+    fab.classList.add('has-badge');
+    requestAnimationFrame(() => requestAnimationFrame(() => teaser.classList.add('show')));
+    teaseTimer = setTimeout(hideTeaser, 14000);
+  }
+  let teased = true;
+  try { teased = !!sessionStorage.getItem(TEASED); } catch (e) {}
+  if (!teased && !history.length) teaseTimer = setTimeout(showTeaser, 6000);
+
   function open() {
+    // Opening a fresh chat replays the greeting, so it arrives the moment the panel does
+    if (!panel.classList.contains('open') && !history.length) renderChat();
+    hideTeaser();
     panel.classList.add('open');
     fab.classList.add('hidden');
     fab.setAttribute('aria-expanded', 'true');
@@ -855,14 +928,15 @@
         reply = e.status === 429 || e.status === 503 ? t().busy : `${t().error}\n\n${quickAnswer(q).text}`;
       }
     } else {
-      await new Promise((r) => setTimeout(r, 500));
       quick = quickAnswer(q, topicId, topicLang);
       reply = quick.text;
+      // "Thinking" a little longer for a longer answer
+      await new Promise((r) => setTimeout(r, 450 + Math.min(reply.length * 2, 500)));
     }
     typing.remove();
     history.push({ role: 'assistant', content: reply });
     save();
-    bubble('bot', reply);
+    await typeOut(bubble('bot', ''), reply);
     if (quick) suggest(quick.next, quick.lang);
     busy = false;
     sendBtn.disabled = false;
@@ -870,6 +944,8 @@
   }
 
   fab.addEventListener('click', open);
+  teaserText.addEventListener('click', open);
+  teaserX.addEventListener('click', hideTeaser);
   closeBtn.addEventListener('click', close);
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   form.addEventListener('submit', (e) => {
