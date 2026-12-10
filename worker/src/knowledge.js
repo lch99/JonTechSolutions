@@ -32,6 +32,8 @@ Contact:
 4. Hand over — working software, clear documentation and user manuals, team trained. Ongoing support available.
 
 ## Projects shipped (clients are confidential — describe by project, never guess names)
+- Property agency ERP (real estate, Malaysia). One system for a whole agency: listings with photos and video, shareable listing pages and agent profile pages, E-Forms that buyers and owners fill in on their own phone, cases, commission payouts, payslips with SST and withholding tax, and account types with permissions per role. Years of records were migrated from the agency's old ERP. React, Node.js, MySQL.
+- Attraction ticketing & wristband kiosks (tourism, Malaysia). Entrance kiosks where visitors scan an online booking to print wristbands, or buy tickets on the spot: Malaysian pricing checked with a MyKad reader, card or DuitNow QR payment on the card terminal, a print-once guard so a booking never prints twice, and an offline-safe outbox so sales reach the ticketing platform even on a weak connection. Back office for prices, orders and reports. Electron, React, Node.js, MySQL.
 - Property agency commission & payout system (real estate, Malaysia). Multi-branch web app that calculates agent commissions: tier progression, co-agency splits, SST and withholding tax, referrals, across sub-sale, rental and new-project deals. Role-based access per branch, bulk agent import, bilingual (English / Bahasa Malaysia) user manuals. React, Node.js, MySQL.
 - Scalp-spa self-service kiosk (beauty, Malaysia). Touchscreen kiosks where customers choose a treatment, pay by card terminal and get a printed receipt; admin portal for staff, reports and remote updates. Electron, React, Node.js, MySQL.
 - Memory-method learning platform (EdTech, Singapore). Learning management system for primary-school students (ages 7–12) built around a memory technique: flash cards, quizzes and spaced repetition, with teacher and admin tools. React, Tailwind CSS, Node.js, MySQL.
@@ -39,10 +41,10 @@ Contact:
 - Verified residents community platform (PropTech, Malaysia). Residents of a condo or landed project verify ownership, then get a private space: forum, chat, vendor directory, petitions, polls, defect reporting, shared documents and a fee tracker. React, Express, MySQL, JWT auth. Live demo: https://lch99.github.io/Prop-Gather
 - End-to-end test automation suite (real-time online gaming platform). Playwright + TypeScript tests covering lobby UI, in-game UI and real-time machine sync over WebSocket, replacing a manual QA cycle.
 - Trading research desk (in-house fintech tool). Desktop app over a broker API: paper trading by default with a deliberate gate before live trading, a risk-profile engine, stop management, a backtesting engine and 115 automated tests. Python, Flask.
-- Invoicing & payments system (in-house finance tool). Client management, invoices with line items, PDF export, and payment recording (bank transfer, DuitNow QR, cash) that marks invoices paid automatically. React, Node.js, MySQL.
+- Invoicing, payments & tax desk (in-house finance tool). Client management, invoices with line items, PDF export, and payment recording (bank transfer, DuitNow QR, cash) that marks invoices paid automatically; plus an income-tax estimator with LHDN relief tracking, mileage claims and an encrypted vault for logins. React, Node.js, MySQL.
 
 ## Industries covered
-Real estate, beauty & wellness retail, education, consumer electronics retail, property communities, online gaming QA, finance.
+Real estate, tourist attractions, beauty & wellness retail, education, consumer electronics retail, property communities, online gaming QA, finance.
 
 ## Pricing
 Every project is quoted after a short free chat about scope. There is no public price list. Small automations are usually far cheaper than hiring someone to do the task manually.
