@@ -153,3 +153,38 @@ test('answers come with follow-up buttons that work', async ({ page }) => {
   await expect(panel.locator('.jt-msg.bot').last()).toContainText('React Native');
   await expect(panel.locator('.jt-suggest button').first(), 'buttons follow the reply language').toHaveText('手机应用多少钱？');
 });
+
+test('a "got a question?" bubble pops up once per visit and opens the chat', async ({ page }) => {
+  await page.clock.install();
+  await open(page, 'index.html', 'light', { teaser: true });
+  const teaser = page.locator('.jt-teaser');
+  await expect(teaser).toBeHidden();
+  await page.clock.fastForward(7000);
+  await expect(teaser).toBeVisible();
+  await expect(teaser).toContainText('Got a question?');
+  await expect(page.locator('.jt-fab .jt-badge')).toBeVisible();
+
+  await teaser.locator('.jt-teaser-text').click();
+  await expect(page.locator('.jt-panel')).toHaveClass(/open/);
+  await expect(teaser).toBeHidden();
+  await expect(page.locator('.jt-fab .jt-badge')).toBeHidden();
+
+  // not again on the next page in the same visit
+  await page.goto('contact.html');
+  await page.clock.fastForward(10000);
+  await expect(page.locator('.jt-teaser')).toBeHidden();
+});
+
+test('a reply is typed out, then its links work', async ({ page }) => {
+  await open(page, 'index.html');
+  await page.locator('.jt-fab').click();
+  const panel = page.locator('.jt-panel');
+  await expect(panel.locator('.jt-msg.jt-hello')).toHaveCount(2);
+  await panel.locator('.jt-form input').fill('how can I contact you');
+  await panel.locator('.jt-form input').press('Enter');
+  const reply = panel.locator('.jt-msg.bot').last();
+  await expect(reply).toContainText('WhatsApp is fastest');
+  await expect(reply).not.toHaveClass(/jt-streaming/);
+  await expect(reply.locator('a').first()).toHaveAttribute('href', /wa\.me|mailto:/);
+  await expect(panel.locator('.jt-suggest button').first()).toHaveAttribute('data-icon', /./);
+});

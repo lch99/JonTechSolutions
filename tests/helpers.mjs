@@ -12,8 +12,11 @@ export const WIDTHS = [320, 344, 360, 375, 390, 412, 430, 480, 540, 600, 601, 68
 export const frame = page => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 // Open a page as a visitor whose system is set to `scheme`, and wait for the web font
-export async function open(page, url, scheme = 'light') {
+// The chat's "got a question?" bubble counts as already seen, so it can't pop up over what a test clicks
+// (chat.spec.mjs tests it on its own).
+export async function open(page, url, scheme = 'light', { teaser = false } = {}) {
   await page.emulateMedia({ colorScheme: scheme });
+  if (!teaser) await page.addInitScript(() => { try { sessionStorage.setItem('jontech-chat-teased', '1'); } catch (e) {} });
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);
   await frame(page);

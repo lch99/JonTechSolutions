@@ -116,7 +116,7 @@ for (const scheme of ['light', 'dark']) {
     await panel.locator('.jt-form input').fill('How much does a POS system cost?');
     await panel.locator('.jt-form input').press('Enter');
     await expect(panel.locator('.jt-msg.user')).toHaveCount(1);
-    await expect(panel.locator('.jt-msg.bot:not(.jt-typing)'), 'greeting plus an answer').toHaveCount(2);
+    await expect(panel.locator('.jt-msg.bot:not(.jt-typing)'), 'two greeting bubbles plus an answer').toHaveCount(3);
 
     const box = await panel.boundingBox();
     expect(box.x, 'panel fits the screen').toBeGreaterThanOrEqual(0);
